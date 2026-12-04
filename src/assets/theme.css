@@ -1,0 +1,58 @@
+/* TasteVille Brand Design Tokens & Global Base */
+:root {
+  --tv-burnt-orange: #d35400;
+  --tv-burnt-orange-hover: #b84309;
+  --tv-burnt-orange-soft: rgba(211, 84, 0, 0.12);
+  --tv-amber-gold: #d99b52;
+  --tv-cream: #fdf8f2;
+  --tv-cream-deep: #f4eadf;
+  --tv-cream-card: #fffcf8;
+  --tv-charcoal: #1c1b1f;
+  --tv-charcoal-soft: #2b2930;
+  --tv-muted: #6b635b;
+  --tv-border: rgba(30, 29, 34, 0.1);
+  --tv-border-light: rgba(253, 248, 242, 0.16);
+  --tv-shadow-sm: 0 6px 20px rgba(28, 27, 31, 0.06);
+  --tv-shadow-md: 0 14px 36px rgba(28, 27, 31, 0.12);
+  --tv-shadow-lg: 0 24px 54px rgba(28, 27, 31, 0.22);
+  --tv-font-display: 'Playfair Display', Georgia, serif;
+  --tv-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tv-radius-sm: 10px;
+  --tv-radius-md: 18px;
+  --tv-radius-lg: 26px;
+  --tv-transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tv-font-sans);
+  background-color: var(--tv-cream);
+  color: var(--tv-charcoal);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
