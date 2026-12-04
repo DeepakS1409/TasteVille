@@ -1,0 +1,201 @@
+.tv-landing {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  background-color: var(--tv-charcoal);
+  color: var(--tv-cream);
+  overflow: hidden;
+}
+
+.tv-landing__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.06);
+  animation: tvSlowZoom 18s ease-out forwards;
+  filter: saturate(1.08);
+}
+
+.tv-landing__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(28, 27, 31, 0.42) 0%, rgba(20, 19, 23, 0.88) 78%),
+    linear-gradient(180deg, rgba(20, 19, 23, 0.55) 0%, rgba(20, 19, 23, 0.85) 100%);
+}
+
+.tv-landing__content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tv-landing__brand {
+  margin-bottom: 1.75rem;
+}
+
+.tv-landing__eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tv-amber-gold);
+}
+
+.tv-landing__headline {
+  margin: 0;
+  font-family: var(--tv-font-display);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--tv-cream);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.tv-landing__tagline {
+  margin: 1.15rem 0 2.3rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 400;
+  color: #eadfce;
+  letter-spacing: 0.03em;
+}
+
+.tv-landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.tv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1.5px solid transparent;
+  transition: transform var(--tv-transition), background var(--tv-transition), border-color var(--tv-transition), box-shadow var(--tv-transition);
+}
+
+.tv-btn:hover {
+  transform: translateY(-2px);
+}
+
+.tv-btn--primary {
+  background: var(--tv-burnt-orange);
+  color: var(--tv-cream);
+  box-shadow: 0 12px 28px rgba(211, 84, 0, 0.36);
+}
+
+.tv-btn--primary:hover {
+  background: var(--tv-burnt-orange-hover);
+  box-shadow: 0 16px 34px rgba(211, 84, 0, 0.46);
+}
+
+.tv-btn--secondary {
+  background: rgba(253, 248, 242, 0.1);
+  color: var(--tv-cream);
+  border-color: rgba(253, 248, 242, 0.38);
+  backdrop-filter: blur(8px);
+}
+
+.tv-btn--secondary:hover {
+  background: rgba(253, 248, 242, 0.2);
+  border-color: var(--tv-cream);
+}
+
+.tv-landing__highlights {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.75rem;
+  border-radius: var(--tv-radius-md);
+  background: rgba(28, 27, 31, 0.65);
+  border: 1px solid var(--tv-border-light);
+  backdrop-filter: blur(10px);
+}
+
+.tv-landing__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tv-landing__stat strong {
+  font-family: var(--tv-font-display);
+  font-size: 1.15rem;
+  color: var(--tv-amber-gold);
+}
+
+.tv-landing__stat span {
+  font-size: 0.78rem;
+  color: #d6cabd;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tv-landing__divider {
+  width: 1px;
+  height: 30px;
+  background: var(--tv-border-light);
+}
+
+/* Smooth Entrance Animations */
+.tv-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: tvFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tv-reveal--1 { animation-delay: 0.08s; }
+.tv-reveal--2 { animation-delay: 0.22s; }
+.tv-reveal--3 { animation-delay: 0.36s; }
+.tv-reveal--4 { animation-delay: 0.5s; }
+.tv-reveal--5 { animation-delay: 0.64s; }
+.tv-reveal--6 { animation-delay: 0.78s; }
+
+@keyframes tvFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tvSlowZoom {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .tv-landing__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .tv-landing__highlights {
+    gap: 1rem;
+    padding: 0.85rem 1.15rem;
+  }
+}
