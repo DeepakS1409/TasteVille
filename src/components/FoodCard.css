@@ -1,0 +1,587 @@
+/* TasteVille FoodCard & Modals - Pure CSS3 */
+:root {
+  --tv-bg: #fffaf5;
+  --tv-surface: #ffffff;
+  --tv-surface-alt: #fdf3ea;
+  --tv-border: #eedfd0;
+  --tv-text: #221810;
+  --tv-text-muted: #6c584c;
+  --tv-accent: #d94e28;
+  --tv-accent-hover: #b83c1a;
+  --tv-accent-soft: #fdebe4;
+  --tv-veg: #15803d;
+  --tv-nonveg: #b91c1c;
+  --tv-gold: #b45309;
+  --tv-gold-bg: #fef3c7;
+  --tv-shadow: 0 10px 26px rgba(34, 24, 16, 0.08);
+  --tv-shadow-hover: 0 16px 36px rgba(34, 24, 16, 0.14);
+  --tv-radius: 16px;
+}
+
+.tv-food-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--tv-surface);
+  border: 1px solid var(--tv-border);
+  border-radius: var(--tv-radius);
+  overflow: hidden;
+  box-shadow: var(--tv-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tv-food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tv-shadow-hover);
+}
+
+.tv-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--tv-surface-alt);
+}
+
+.tv-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.tv-food-card:hover .tv-card-img {
+  transform: scale(1.04);
+}
+
+.tv-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.tv-diet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--tv-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tv-diet-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-diet-dot::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tv-diet-badge.veg {
+  color: var(--tv-veg);
+}
+
+.tv-diet-badge.nonveg {
+  color: var(--tv-nonveg);
+}
+
+.tv-bestseller-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tv-gold-bg);
+  color: var(--tv-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tv-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+  gap: 10px;
+}
+
+.tv-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tv-card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--tv-text);
+  line-height: 1.3;
+}
+
+.tv-card-price {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--tv-accent);
+  white-space: nowrap;
+}
+
+.tv-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--tv-text-muted);
+}
+
+.tv-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tv-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--tv-surface-alt);
+  color: var(--tv-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tv-ingredients-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tv-ingredient-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--tv-border);
+  background: #fff;
+  color: var(--tv-text-muted);
+  font-size: 0.74rem;
+}
+
+.tv-card-controls {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--tv-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tv-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tv-qty-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tv-text-muted);
+}
+
+.tv-qty-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--tv-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tv-bg);
+}
+
+.tv-qty-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--tv-text);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tv-qty-btn:hover:not(:disabled) {
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent);
+}
+
+.tv-qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tv-qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tv-text);
+}
+
+.tv-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tv-btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+    transform 0.12s ease;
+}
+
+.tv-btn:active {
+  transform: scale(0.98);
+}
+
+.tv-btn-secondary {
+  background: var(--tv-surface-alt);
+  color: var(--tv-text);
+  border-color: var(--tv-border);
+}
+
+.tv-btn-secondary:hover {
+  background: #f8e6d5;
+}
+
+.tv-btn-outline {
+  background: #fff;
+  color: var(--tv-accent);
+  border-color: var(--tv-accent);
+}
+
+.tv-btn-outline:hover {
+  background: var(--tv-accent-soft);
+}
+
+.tv-btn-primary {
+  flex: 1;
+  background: var(--tv-accent);
+  color: #fff;
+}
+
+.tv-btn-primary:hover {
+  background: var(--tv-accent-hover);
+}
+
+/* Shared Modal Styles (CustomizeModal & MoreInfoModal) */
+.tv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 16, 10, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 1000;
+}
+
+.tv-modal {
+  width: 100%;
+  max-width: 660px;
+  max-height: 90vh;
+  background: var(--tv-surface);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--tv-border);
+}
+
+.tv-modal-wide {
+  max-width: 780px;
+}
+
+.tv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--tv-border);
+  background: var(--tv-bg);
+}
+
+.tv-modal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tv-modal-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--tv-text);
+}
+
+.tv-modal-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--tv-text-muted);
+}
+
+.tv-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--tv-border);
+  background: #fff;
+  color: var(--tv-text);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tv-modal-close:hover {
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent);
+}
+
+.tv-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tv-modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tv-section-heading {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tv-text-muted);
+}
+
+.tv-option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tv-option-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--tv-border);
+  background: #fff;
+  color: var(--tv-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tv-option-pill.selected {
+  border-color: var(--tv-accent);
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent);
+}
+
+.tv-addon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tv-addon-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--tv-border);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tv-addon-item.selected {
+  border-color: var(--tv-accent);
+  background: var(--tv-accent-soft);
+}
+
+.tv-addon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--tv-text);
+}
+
+.tv-addon-price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tv-accent);
+}
+
+.tv-instructions-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 74px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--tv-border);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--tv-text);
+  resize: vertical;
+}
+
+.tv-instructions-input:focus {
+  outline: none;
+  border-color: var(--tv-accent);
+}
+
+.tv-selection-summary {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--tv-surface-alt);
+  border: 1px solid var(--tv-border);
+  font-size: 0.86rem;
+  color: var(--tv-text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tv-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--tv-border);
+  background: var(--tv-bg);
+}
+
+.tv-price-breakdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-total-label {
+  font-size: 0.78rem;
+  color: var(--tv-text-muted);
+}
+
+.tv-total-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--tv-accent);
+}
+
+.tv-modal-footer-btns {
+  display: flex;
+  gap: 10px;
+}
+
+/* MoreInfoModal specific */
+.tv-info-hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--tv-surface-alt);
+}
+
+.tv-info-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tv-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.tv-info-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--tv-bg);
+  border: 1px solid var(--tv-border);
+}
+
+.tv-info-box-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--tv-text-muted);
+  margin-bottom: 4px;
+}
+
+.tv-info-box-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--tv-text);
+}
+
+.tv-allergen-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .tv-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tv-modal-footer-btns {
+    width: 100%;
+  }
+
+  .tv-modal-footer-btns .tv-btn {
+    flex: 1;
+  }
+}
