@@ -1,0 +1,127 @@
+.tv-profile-nav-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tv-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tv-stat-card {
+  background: var(--tv-surface, #ffffff);
+  border: 1px solid var(--tv-border, #e2e8f0);
+  border-radius: var(--tv-radius, 14px);
+  padding: 18px;
+  box-shadow: var(--tv-shadow, 0 6px 20px rgba(15, 23, 42, 0.06));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tv-stat-num {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--tv-primary, #e65100);
+}
+
+.tv-stat-label {
+  font-size: 0.88rem;
+  color: var(--tv-muted, #64748b);
+  font-weight: 600;
+}
+
+.tv-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.tv-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tv-addr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tv-addr-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--tv-border, #e2e8f0);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.tv-addr-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tv-addr-item p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--tv-muted, #64748b);
+}
+
+.tv-addr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tv-add-addr-form {
+  border-top: 1px dashed var(--tv-border, #e2e8f0);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tv-add-addr-form h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tv-add-addr-row {
+  display: flex;
+  gap: 10px;
+}
+
+.tv-select-label {
+  max-width: 130px;
+}
+
+@media (max-width: 820px) {
+  .tv-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tv-profile-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-add-addr-row {
+    flex-direction: column;
+  }
+
+  .tv-select-label {
+    max-width: none;
+  }
+}
