@@ -69,6 +69,7 @@ function AppLayout() {
         <Route path="/profile" element={<Profile onNavigate={navigate} />} />
         <Route path="/offers" element={<Offers onNavigate={navigate} />} />
         <Route path="/favourites" element={<Favourites onNavigate={navigate} />} />
+        <Route path="*" element={<Landing />} />
       </Routes>
     </>
   );
